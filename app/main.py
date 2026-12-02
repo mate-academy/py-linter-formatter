@@ -1,17 +1,23 @@
 def format_linter_error(error: dict) -> dict:
     return {
-        # aquí van las claves nuevas, tomando valores de error
+        "line": error["line_number"],
+        "column": error["column_number"],
+        "message": error["text"],
+        "name": error["code"],
+        "source": "flake8",
     }
 
 
 def format_single_linter_file(file_path: str, errors: list) -> dict:
     return {
-        # claves con file_path y la lista de errores ya formateados
+        "errors": [format_linter_error(error) for error in errors],
+        "path": file_path,
+        "status": "failed" if errors else "passed",
     }
 
 
 def format_linter_report(linter_report: dict) -> list:
-    result = []
-    for file_path, errors in linter_report.items():
-        result.append(format_single_linter_file(file_path, errors))
-    return result
+    return [
+        format_single_linter_file(file_path, errors)
+        for file_path, errors in linter_report.items()
+    ]
