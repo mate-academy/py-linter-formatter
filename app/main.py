@@ -1,6 +1,5 @@
 def format_linter_error(error: dict) -> dict:
-    {"name": error["code"], "column":          error["column_number], "message": error["text"], "source": "flake 8"}
-    
+    {"name": error["code"], "column": error["column_number], "message": error["text"], "source": "flake 8"}
 
 
 def format_single_linter_file(file_path: str, errors: list) -> dict:
