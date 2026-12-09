@@ -177,7 +177,7 @@ print(format_single_linter_file(file_path="./source_code_2.py", errors=errors))
         ], 
     "path": "./source_code_2.py", 
     "status": "failed"
-}
+}   
 ```
 
 3. `format_linter_report` - formats all errors for all report files:
