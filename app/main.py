@@ -23,4 +23,3 @@ def format_linter_report(linter_report: dict) -> list:
         format_single_linter_file(file_path=path, errors=errors)
         for path, errors in linter_report.items()
     ]
-
