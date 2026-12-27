@@ -12,10 +12,10 @@ def format_single_linter_file(file_path: str, errors: list) -> dict:
     errors_ = [format_linter_error(error) for error in errors]
     return {
         "errors": errors_, "path": file_path,
-        "status": "failed",
+        "status": "passed" if len(errors) == 0 else "failed",
     }
 
 
 def format_linter_report(linter_report: dict) -> list:
-    return [format_single_linter_file(k, v) for k, v in linter_report.items() if
-        v is not None]
+    return [format_single_linter_file(key, report) for key, report in
+        linter_report.items()]
